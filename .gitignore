@@ -1,0 +1,30 @@
+# secrets & credentials
+.env
+*.key
+~/.modal.toml
+
+# the internal problems/lessons log — NOT for publication
+PROBLEMS.md
+
+# data, run logs, artifacts, vendored engine (bring your own)
+data/
+runs/
+sealed/
+splits/
+vendor/
+*.log
+*.npy
+*.parquet
+artifacts/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.uv/
+build/
+dist/
+
+# os
+.DS_Store

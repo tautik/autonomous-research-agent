@@ -1,0 +1,26 @@
+[project]
+name = "autonomous-research-agent"
+version = "0.1.0"
+description = "A general autonomous research agent: hand it a benchmark in plain language, it runs the whole loop and reports an honest, verified result."
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.40",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "modal>=1.0",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# the evolutionary-search worker (core/worker.py) uses OpenEvolve; only needed for the SEARCH stage.
+search = ["openevolve"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "tasks"]
