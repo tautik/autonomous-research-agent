@@ -42,6 +42,12 @@ memory. (Source: `docs/hld.excalidraw`, regenerate the PNG with `docs/build_hld.
 
 ## How each piece works (walking the diagram)
 
+**The math/methods used (the notes on the arrows).** Before the components: the concrete techniques the agent
+applies on real benchmarks — *grouped Spearman* and *rank-average consensus* (ProteinGym), *convex-hull / F1
+stability scoring* (MatBench), the *weighted-mean ceiling* (the feasibility arithmetic), and *held-out
+validation with margin > baseline-reproduction error* (the anti-leakage, anti-noise discipline). These are the
+scoring + verification primitives the boxes below plug into.
+
 **1. User task** — The only input: a plain-language description of a benchmark or research problem (+ optional
 links), passed via `--task` / `--task-file`. There's no per-task config or schema — the agent works out the
 scoring, the data source, and the method itself. Deliberately low-ceremony: a new benchmark is just a paragraph.
@@ -96,11 +102,6 @@ the **learning loop**: what this run discovered becomes what the next run starts
 blocks identical repeated tool calls (except legitimate polling), spend-tracking halts at the USD budget, and
 the model call has retry/backoff. Together they stop the loop thrashing, overspending, or dying on a transient
 API error.
-
-**The math/methods on the arrows** — the concrete techniques the agent uses on real benchmarks: *grouped
-Spearman* and *rank-average consensus* (ProteinGym), *convex-hull / F1 stability scoring* (MatBench), the
-*weighted-mean ceiling* (feasibility arithmetic), and *held-out validation with margin > reproduction-error*
-(the anti-leakage, anti-noise discipline).
 
 ---
 
