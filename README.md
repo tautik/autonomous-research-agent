@@ -17,38 +17,11 @@ spending compute, and has an independent referee veto any final claim it can't b
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    U["Task in plain language<br/>(+ optional links)"] --> WS
+![Autonomous Research Agent — High-Level Design](docs/hld.png)
 
-    subgraph MEM["CoALA memory (persists across runs)"]
-        EP["episodic<br/>experience.py"]
-        SEM["semantic<br/>knowledge.py"]
-        PROC["procedural / skills<br/>skills.py"]
-    end
-
-    WS["Warm start: memory_preamble<br/>reflect.py"] --> GATE
-    MEM -. recall .-> WS
-
-    GATE{"Feasibility gate<br/>feasibility.py<br/>+ legitimacy linter<br/>legitimacy.py"} -->|"reachable & legal"| LOOP
-    GATE -->|"model-quality wall /<br/>illegitimate"| NEG["Certify honest negative<br/>(a valid outcome)"]
-
-    subgraph LOOP["Harness loop — harness.py (model proposes tool calls)"]
-        direction LR
-        T1["web_search / fetch_url"]
-        T2["run_on_cua_detached + poll<br/>detached Modal GPU jobs<br/>cua_detached.py · images.py"]
-        T3["run_evolution<br/>evolutionary search · worker.py"]
-    end
-
-    LOOP --> FIN["finish (best measured result,<br/>baseline, honest caveats)"]
-    FIN --> REF{"Independent REFEREE<br/>referee.py<br/>(different-family model,<br/>maker ≠ checker)"}
-    REF -->|"veto: fix these objections"| LOOP
-    REF -->|"approved"| REC["Record run → reflect.py<br/>updates episodic + semantic + skills"]
-    NEG --> REC
-    REC -. learns .-> MEM
-
-    G1["Guards: loop_guard.py (repeat-block),<br/>spend.py (budget), retry/backoff"] -.-> LOOP
-```
+*High-level design: a task flows through a warm start from persistent memory, a feasibility/legitimacy gate,
+the tool-using harness loop, an independent referee, and a reflect step that feeds learnings back into
+memory. (Source: `docs/hld.excalidraw`, regenerate the PNG with `docs/build_hld.py`.)*
 
 ### Components
 
